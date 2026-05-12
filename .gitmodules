@@ -1,0 +1,6 @@
+[submodule "dockers_node"]
+	path = dockers_node
+	url = git@github.com:viniciuskant/dockers_node.git
+[submodule "dockers_server"]
+	path = dockers_server
+	url = git@github.com:viniciuskant/dockers_server.git
