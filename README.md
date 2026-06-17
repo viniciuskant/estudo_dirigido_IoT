@@ -15,10 +15,10 @@ Uma mesma versão (ex.: `v2.0.0`) no servidor e no cliente garante compatibilida
 Use sempre releases com o mesmo número nos dois módulos para evitar problemas de comunicação ou de formato dos dados.
 
 ## Visão geral da arquitetura
-[Simulador (cliente)] → [mqtt-sender (cliente)] → [Broker MQTT (servidor)] → [Consumidor (servidor)] → [InfluxDB/PostgreSQL]
+[Simulador (cliente)] -> [mqtt-sender (cliente)] -> [Broker MQTT (servidor)] -> [Consumidor (servidor)] -> [InfluxDB/PostgreSQL]
 
 
-- O **cliente** gera dados e os envia ao broker com mTLS. Se o broker estiver offline, os dados são guardados em SQLite e reenviados quando a conexão恢复正常.
+- O **cliente** gera dados e os envia ao broker com mTLS. Se o broker estiver offline, os dados são guardados em SQLite e reenviados quando a conexão.
 - O **servidor** recebe as mensagens, armazena séries temporais no InfluxDB (com fallback local) e metadados no PostgreSQL. Backups diários são feitos automaticamente.
 - O servidor também fornece atualização remota: os clientes consultam um endpoint HTTPS e, se houver uma nova release compatível, baixam e instalam a atualização via script `install.sh`.
 
